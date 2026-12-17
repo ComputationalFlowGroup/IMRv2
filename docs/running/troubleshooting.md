@@ -13,6 +13,7 @@ The parser and `imr.configuration.validate_case` report invalid inputs before in
 | `INPUT ERROR: medtherm = 1 requires bubtherm = 1` | Medium heat without bubble heat | Enable bubble heat or disable medium heat |
 | `INPUT ERROR: masstrans = 1 requires vapor = 1` | Mass transfer without vapor | Enable vapor |
 | `INPUT ERROR: masstrans = 1 requires bubtherm = 1` | Isothermal vapor diffusion is unavailable | Enable bubble heat |
+| `INPUT ERROR: equilibrium_phase requires radial = 5 or 6, vapor = 1, kappa = 1, and bubtherm = medtherm = masstrans = 0` | The reduced vapor diagnostic was asked for outside the model it belongs to | Select those settings, or disable `equilibrium_phase` |
 | `INPUT ERROR: collapse must have full model with vapor` | Collapse prerequisites absent | Use the [collapse guide](collapse.md) |
 | `INPUT ERROR: stress0 must have %d element(s) for stress = %d` | Wrong stress-history size | Use the size for the selected stress representation |
 | `INPUT ERROR: De = %g is below 1e-4` | Relaxation model is in its small-De limit | Use the simpler stress model named by the error |

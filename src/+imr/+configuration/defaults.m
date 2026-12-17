@@ -42,6 +42,8 @@ function d = defaults()
     d.vapor = 0;
     % mass transfer, default is no mass transfer
     d.masstrans = 0;
+    % Fixed-temperature equilibrium vapor diagnostic for radial 5 and 6.
+    d.equilibrium_phase = 0;
 
     % solver options
 

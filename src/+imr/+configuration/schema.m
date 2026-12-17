@@ -13,6 +13,7 @@ function schema = schema()
     'eps3', 'eps3', '', []
     'vapor', 'vapor', 'choice', 0:1
     'masstrans', 'masstrans', 'choice', 0:1
+    'equilibrium_phase', 'equilibrium_phase', 'choice', 0:1
     'tfin', 'TFin', '', []
     'tvector', 'TVector', '', []
     'method', 'method', 'choice', [3 15 23]

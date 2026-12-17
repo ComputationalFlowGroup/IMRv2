@@ -56,6 +56,7 @@ function system = build_nodal(prepared)
     stress          = prepared.model.stress;
     eps3            = prepared.model.eps3;
     masstrans       = prepared.model.masstrans;
+    equilibrium_phase = prepared.model.equilibrium_phase;
 
     % solver options
     spectral        = prepared.numerics.spectral;
@@ -279,7 +280,7 @@ function system = build_nodal(prepared)
     end
     imr.solvers.describe_case(radial, bubtherm, medtherm, masstrans, stress, spectral,...
         nu_model, eps3, Pv_star, Re8, De, Ca, LAM, scheme_name, DRe, iDRe, ...
-        v_lambda_star, v_nc, v_a);
+        v_lambda_star, v_nc, v_a, equilibrium_phase);
     bubble = @f_rhs;
     % Jacobian for the stiff integrators: analytic where implemented,
     % batched finite differences (jacobian = 3), otherwise the sparsity
@@ -395,6 +396,9 @@ function system = build_nodal(prepared)
         end
         if masstrans == 1 && nargout_req >= 7
             out{7} = kv;
+        elseif equilibrium_phase && nargout_req >= 7
+            out{7} = imr.physics.equilibrium_vapor_fraction(R, ...
+                prepared.initial.Pg,Pv_star,prepared.mass.Ra_star,prepared.mass.Rv_star);
         else
             out{7} = [];
         end

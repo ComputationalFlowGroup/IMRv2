@@ -71,6 +71,11 @@ function p = validate_case(p)
         error(['INPUT ERROR: masstrans = 1 requires bubtherm = 1 ' ...
             '(isothermal vapor diffusion is not implemented)']);
     end
+    if p.equilibrium_phase && (~any(p.radial == [5 6]) || ~p.vapor || ...
+            p.bubtherm || p.medtherm || p.masstrans || p.kappa ~= 1)
+        error(['INPUT ERROR: equilibrium_phase requires radial = 5 or 6, vapor = 1, ' ...
+            'kappa = 1, and bubtherm = medtherm = masstrans = 0.']);
+    end
     if p.radial >= 5 && (p.bubtherm == 1 || p.medtherm == 1 || p.masstrans == 1)
         error(['INPUT ERROR: the Mie-Gruneisen models (radial = 5, 6) support ' ...
             'only the polytropic bubble, set bubtherm = medtherm = masstrans = 0']);
@@ -306,8 +311,13 @@ function p = validate_case(p)
         f_positive({'Fom','lheat','rv','ra','thetav','Pv'}, ...
             {p.Fom, p.L_heat_star, p.Rv_star, p.Ra_star, p.thetav, p.Pv_sat});
     end
-    if p.collapse == 1
+    if p.collapse == 1 || p.equilibrium_phase
         f_positive({'rv','ra'}, {p.Rv_star, p.Ra_star});
+    end
+    if p.equilibrium_phase
+        % The reported vapor mass is proportional to the saturation
+        % pressure, so a zero would make the diagnostic trivially zero.
+        f_positive({'Pv'}, {p.Pv_sat});
     end
     if p.bubtherm && p.vapor && p.Pv_star > 0
         % Gas constants also set the frozen mixture without mass transfer.

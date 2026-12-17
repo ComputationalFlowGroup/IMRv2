@@ -12,7 +12,7 @@
 
 ## Inputs
 
-`radial`, `bubtherm`, `medtherm`, `masstrans`, `stress`, `spectral`, `nu_model`, `eps3`, `Pv_star`, `Re8`, `De`, `Ca`, `LAM`, and `mode`, the solver mode (for example `nodal, Chebyshev`). Optionally, after `mode`, the non-Newtonian inputs `DRe`, `iDRe` (the factor of the non-Newtonian stress term), `v_lambda`, `v_nc` and `v_a`. Both solvers pass them.
+`radial`, `bubtherm`, `medtherm`, `masstrans`, `stress`, `spectral`, `nu_model`, `eps3`, `Pv_star`, `Re8`, `De`, `Ca`, `LAM`, and `mode`, the solver mode (for example `nodal, Chebyshev`). Optionally, after `mode`, the non-Newtonian inputs `DRe`, `iDRe` (the factor of the non-Newtonian stress term), `v_lambda`, `v_nc` and `v_a`, and after those `equilibrium_phase`, which names the fixed-temperature equilibrium vapor mass in place of `no mass transfer in bubble`. Both solvers pass them; callers that stop at `v_a` still work, since `equilibrium_phase` defaults to 0.
 
 ## Constitutive model label
 

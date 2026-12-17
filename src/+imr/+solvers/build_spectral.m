@@ -46,6 +46,7 @@ function system = build_spectral(prepared)
     radial          = prepared.model.radial;
     bubtherm        = prepared.model.bubtherm;
     medtherm        = prepared.model.medtherm;
+    equilibrium_phase = prepared.model.equilibrium_phase;
     stress          = prepared.model.stress;
     eps3            = prepared.model.eps3;
 
@@ -269,7 +270,7 @@ function system = build_spectral(prepared)
     % solver start
     imr.solvers.describe_case(radial, bubtherm, medtherm, 0, stress, spectral,...
         nu_model, eps3, Pv_star, Re8, De, Ca, LAM, 'spectral', DRe, iDRe, ...
-        v_lambda_star, v_nc, v_a);
+        v_lambda_star, v_nc, v_a, equilibrium_phase);
     bubble = @f_rhs;
     % analytic Jacobian for the stiff integrators
     if jacobian == 2
@@ -372,7 +373,12 @@ function system = build_spectral(prepared)
         else
             out{6} = ones(size(t,1),1);
         end
-        out{7} = [];
+        if equilibrium_phase && nargout_req >= 7
+            out{7} = imr.physics.equilibrium_vapor_fraction(R, ...
+                prepared.initial.Pg,Pv_star,prepared.mass.Ra_star,prepared.mass.Rv_star);
+        else
+            out{7} = [];
+        end
         % the inputs of this run (imr.default_inputs names)
         out{8} = inputs;
 

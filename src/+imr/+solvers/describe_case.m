@@ -10,7 +10,11 @@
 % and v_a.
 function [] = describe_case(radial, bubtherm, medtherm, masstrans, stress, ...
     spectral, nu_model, eps3, Pv_star, Re8, De, Ca, LAM, mode, DRe, iDRe, ...
-    v_lambda, v_nc, v_a)
+    v_lambda, v_nc, v_a, equilibrium_phase)
+
+if nargin < 20
+    equilibrium_phase = 0;
+end
 
 % Command window display
 
@@ -42,6 +46,8 @@ end
 
 if masstrans == 1
     mass = 'mass transfer in bubble';
+elseif equilibrium_phase
+    mass = 'fixed-temperature equilibrium vapor mass';
 else
     mass = 'no mass transfer in bubble';
 end

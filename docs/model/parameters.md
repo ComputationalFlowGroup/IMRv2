@@ -30,6 +30,7 @@ The *input* column gives the accepted name in a name/value call. The name is cas
 | `eps3` | `eps3` | Giesekus mobility factor, in [0, 0.5]; enters only `stress = 11`, where 0 reduces it to stress 9 (a warning says so). Unused by every other stress model | 0 | 1 (dimensionless) |
 | `vapor` | `vapor` | Vapor pressure (0/1) | 0 | 1 (dimensionless) |
 | `masstrans` | `masstrans` | Vapor mass transfer (0/1, requires `bubtherm = vapor = 1`) | 0 | 1 (dimensionless) |
+| `equilibrium_phase` | `equilibrium_phase` | Fixed-temperature equilibrium vapor mass diagnostic (0/1, requires `radial = 5` or `6`, `vapor = 1`, `kappa = 1` and `bubtherm = medtherm = masstrans = 0`); see [output](../running/output.md) | 0 | 1 (dimensionless) |
 
 ### Solver options
 

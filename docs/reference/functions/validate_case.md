@@ -7,7 +7,7 @@
 ### Model flags
 
 - `radial` in 1–6, `stress` in 0–11, `nu_model` in 0–7, `wave_type` in -3–3, `method` in {3, 15, 23}, `jacobian` in 0–3, `scheme` in 0–1.
-- `bubtherm`, `medtherm`, `vapor`, `masstrans`, `collapse`, `spectral`, `progdisplay` are 0 or 1; `eps3` in [0, 0.5]. Nonzero `eps3` warns unless `stress = 11` (Giesekus), the only model it enters; `stress = 11` with `eps3 = 0` warns too, since it then reduces to stress 9.
+- `bubtherm`, `medtherm`, `vapor`, `masstrans`, `equilibrium_phase`, `collapse`, `spectral`, `progdisplay` are 0 or 1; `eps3` in [0, 0.5]. Nonzero `eps3` warns unless `stress = 11` (Giesekus), the only model it enters; `stress = 11` with `eps3 = 0` warns too, since it then reduces to stress 9.
 
 ### Compatibility of the conditions
 
@@ -16,6 +16,8 @@
 | `medtherm = 1` without `bubtherm` | error |
 | `masstrans = 1` without `vapor` or `bubtherm` | error |
 | Mie–Grüneisen (`radial = 5, 6`) with `bubtherm`, `medtherm` or `masstrans` | error: polytropic bubble only |
+| `equilibrium_phase = 1` outside `radial = 5, 6`, or without `vapor = 1`, `kappa = 1` and `bubtherm = medtherm = masstrans = 0` | error |
+| `equilibrium_phase = 1` with `Pv = 0` | error: the reported vapor mass would be identically zero |
 | Enthalpy forms (`radial = 3, 4`) with `medtherm = 1` | error: the liquid is taken at the far-field temperature |
 | `collapse = 1` without `bubtherm`, `medtherm`, `vapor` and `masstrans` | error |
 | `collapse = 1` with stress 7, 8, 9, 10 or 11 and no `stress0` (the stress at the maximum radius is not computed for the 2nd-order Fung or Mooney-Rivlin Zener springs, UCM/Oldroyd-B, PTT or Giesekus) | error |

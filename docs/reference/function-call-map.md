@@ -68,7 +68,7 @@ Material profiles are not loaded in this loop. Pressure-form Keller–Miksis use
 | `R`, `Rdot`, `P` | Radius, wall velocity, total bubble pressure | Always |
 | `bubble` | Kirchhoff temperature values or coefficients | `bubtherm = 1` |
 | `medium` | Medium temperature values or coefficients | `medtherm = 1` |
-| `vapor` | Vapor mass fractions | `masstrans = 1`, nodal only |
+| `vapor` | Vapor mass fractions | `masstrans = 1`, nodal only; or `equilibrium_phase = 1`, either solver |
 | `stress1`, `stress2` | Integrated stresses or spectral stress coefficients | Constitutive-model dependent |
 | `polymer` | Local Zener stress field for heating | Stress 5–8 with medium heat |
 

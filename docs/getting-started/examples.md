@@ -13,6 +13,7 @@ Each fact and recipe lives on its own workflow page:
 |---|---|---|
 | `examples/s_run_fdmodel.m` | Polytropic nodal Keller–Miksis case with vapor pressure and viscous stress | Does not enable heat or mass transfer |
 | `examples/s_run_full_model.m` | Gaussian-driven polytropic Kelvin–Voigt case | Despite the name, bubble heat, medium heat and mass transfer are off |
+| `examples/s_test_water_equilibrium_phase.m` | Fixed-temperature equilibrium vapor mass with the Mie–Grüneisen models, checked in both solvers and plotted | Reports a vapor mass, it does not solve vapor diffusion; see [output](../running/output.md) |
 | `examples/f_multirun.m` | Five large material studies | Expensive parallel study, described in [sweeps](../running/sweeps.md) |
 | `examples/matlab-submitjob.sh` | Submits the large study on a cluster | Site-specific `sbatch` and `matlab-threaded` commands |
 | `examples/f_contour_field.m` | Legacy stress-contour postprocessing fragment | Needs existing workspace variables and output directories; not standalone |

@@ -209,6 +209,7 @@ function c = prepare_case(solver,varargin)
     c.model.stress = p.stress;
     c.model.eps3 = p.eps3;
     c.model.masstrans = p.masstrans;
+    c.model.equilibrium_phase = p.equilibrium_phase;
     c.model.vapor = p.vapor;
     c.model.collapse = p.collapse;
     c.numerics.method = p.method;

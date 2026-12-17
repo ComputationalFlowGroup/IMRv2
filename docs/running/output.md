@@ -20,6 +20,24 @@ Radius, velocity and pressure histories use one row per returned time. Nodal the
 
 `imr.configuration.prepare_case` records inputs before applying all internal checker adjustments to that record. Use [compatibility](../reference/compatibility.md) to understand automatic stress-field selection, mode counts and the `Ca = Inf` stress-9 rule. The [API](../reference/api.md) distinguishes input contracts from internal state.
 
+## Fixed-temperature equilibrium vapor
+
+For radial models 5 and 6, set `equilibrium_phase = 1`, `vapor = 1`,
+`kappa = 1`, and `bubtherm = medtherm = masstrans = 0`. The seventh output is then
+one vapor **mass fraction** per returned time, rather than a spatial
+field. With a uniform saturated vapor at the prescribed reference
+temperature, its mass is proportional to `R.^3`. The noncondensable
+gas mass remains fixed and its pressure follows the isothermal gas law.
+The output is reconstructed from those masses.
+
+The fixed saturation pressure and polytropic gas pressure already enter
+the radial equation when `vapor = 1`. The option makes the reduced
+equilibrium-vapor mass diagnostic explicit. It does not solve a thermal
+or vapor-diffusion field, latent-heat balance, or interfacial kinetics.
+The seventh output remains empty for existing no-mass-transfer calls
+unless this option is selected. With an SI fluid profile,
+`imr.nondimensionalize` evaluates the saturation pressure at `t8`.
+
 ## Wall acceleration, stress integral and its derivative
 
 Request output 9, 10 or 11 from `imr.solve`, `imr.solve_nodal` or `imr.solve_spectral`:

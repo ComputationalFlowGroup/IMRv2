@@ -8,6 +8,7 @@ The test suites live in `tests/suites/`. From `tests/`, call `imr_test_setup` on
 | Suite | Checks | Stored results |
 |---|---|---|
 | [`s_test_suite_equilibrium`](equilibrium.md) | A bubble at equilibrium stays there | None |
+| `s_test_suite_equilibrium_phase` | The fixed-temperature equilibrium vapor mass diagnostic of `radial = 5, 6` | None |
 | [`s_test_suite_gaussian`](gaussian.md) | A bubble returns to equilibrium after a Gaussian pressure pulse | None |
 | [`s_test_suite_permutations`](permutations.md) | Every accepted combination of the solver options runs | None |
 | [`s_test_suite_regression`](regression.md) | `R(t)` matches the stored results | `tests/reference/` |

@@ -28,6 +28,7 @@ jobs:
         # Fluids use frozen observations and predictions bundled as MATLAB.
         suite:
           - s_test_suite_equilibrium
+          - s_test_suite_equilibrium_phase
           - s_test_suite_gaussian
           - s_test_suite_permutations
           - s_test_suite_diffmat
