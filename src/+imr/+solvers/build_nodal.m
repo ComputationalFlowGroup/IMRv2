@@ -33,7 +33,7 @@
 %   theta   = transformed bubble temperature (state variable).
 %   T       = physical temperature (reconstructed from theta).
 %   Tm      = medium temperature.
-%   kv      = vapor mole fraction (dimensionless).
+%   kv      = vapor mass fraction (dimensionless).
 %   S/Z1    = stress integral (large scalar); Z1dot its time derivative.
 %   cp      = polymer stress (state variable if Zener model).
 %   yT*     = spatial grids and related factors (yT = y*T where T is the
