@@ -317,6 +317,9 @@ function [args, fluid, saturation] = f_prepare_fluid(args)
     if selected(2)
         f_required(p.required_medium,names);
     end
+    if selected(4)
+        f_required(p.required_mass,names);
+    end
     % Numerical scales for inactive terms with no material data. These are
     % not estimates of physical transport: active models were required to
     % provide the missing values above. Never put these in material files.

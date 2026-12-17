@@ -34,7 +34,7 @@ Copy `water.m` to `src/+imr/+fluids/myfluid.m`, rename the function to `myfluid`
 | `saturation.temperature_range` | Saturation domain, independent of the bulk-property domain |
 | `transport` | Available SI `surft`, `mu`, `km`, `dmass`, `atv`, `btv`; each has a unit beside its assignment |
 | `derived_inputs` | SI inputs protected because the EoS determines them |
-| `required`, `required_viscous`, `required_thermal`, `required_medium` | Inputs callers must explicitly provide for active models |
+| `required`, `required_viscous`, `required_thermal`, `required_medium`, `required_mass` | Inputs callers must explicitly provide for active models |
 | `capabilities.radial`, `mass_transfer`, `collapse` | Allowed radial models and phase-change capabilities |
 
 An empty transport struct means the source supplies no such data. Missing values must not be copied from another material or disguised as profile defaults. The former `p.defaults` and unused `p.units` fields have been removed; [defaults and units](../reference/defaults.md) explains where their responsibilities went. SI units are the fixed API contract, not a string selected by the profile.

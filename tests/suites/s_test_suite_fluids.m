@@ -37,6 +37,23 @@ assert(custom_ref.fluid.SI.mu == 0.002);
 f_expect_error(@() imr.nondimensionalize('fluid',custom,'re',10), 'IMR:fluidOverride');
 custom.saturation.model = 'table_logp_inverseT';
 f_expect_error(@() imr.nondimensionalize('fluid',custom), 'IMR:fluidProfile');
+% required_mass completes the set: a profile may demand explicit SI inputs
+% for mass transfer, the way required_thermal and required_medium already do
+% for the thermal models. The profile's own transport data still supplies the
+% value, so the demand is about the caller stating it, not about the number.
+assert(isequal(imr.fluids.water().required_mass, {}));
+mass_on = {'bubtherm',1,'vapor',1,'masstrans',1};
+imr.nondimensionalize('fluid',@imr.fluids.water,mass_on{:});
+demanding = imr.fluids.water();
+demanding.required_mass = {'dmass'};
+% Selected and the demanded input withheld: reported.
+f_expect_error(@() imr.nondimensionalize('fluid',demanding,mass_on{:}), ...
+    'IMR:fluidMissingInput');
+% Selected and supplied: accepted.
+imr.nondimensionalize('fluid',demanding,mass_on{:},'dmass',24.2e-6);
+% Not selected: the demand must stay silent, exactly as required_thermal and
+% required_medium stay silent when their own models are off.
+imr.nondimensionalize('fluid',demanding);
 fprintf('Water compatibility, saturation derivatives and custom profile PASSED.\n');
 
 % User-supplied saturation tables may be rows or columns. Check against

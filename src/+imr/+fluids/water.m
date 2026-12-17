@@ -35,6 +35,7 @@ function p = water()
     p.required_viscous = {};
     p.required_thermal = {};
     p.required_medium = {};
+    p.required_mass = {};
     % Reference transport data, not enthalpy coefficients.
     p.transport.surft = 0.07; % N/m, surface tension.
     p.transport.mu = 8.3283e-4; % Pa s, viscosity.
