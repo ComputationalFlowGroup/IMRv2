@@ -71,8 +71,12 @@ function p = validate_case(p)
         error(['INPUT ERROR: masstrans = 1 requires bubtherm = 1 ' ...
             '(isothermal vapor diffusion is not implemented)']);
     end
-    if p.equilibrium_phase && (~any(p.radial == [5 6]) || ~p.vapor || ...
-            p.bubtherm || p.medtherm || p.masstrans || p.kappa ~= 1)
+    % Hoisted out of the if condition: toolchain/f_format_lines raises the
+    % indent level only for an if line that does not end in a continuation,
+    % so a wrapped if condition makes s_format dedent the rest of the file.
+    unsupported_equilibrium = ~any(p.radial == [5 6]) || ~p.vapor || ...
+        p.bubtherm || p.medtherm || p.masstrans || p.kappa ~= 1;
+    if p.equilibrium_phase && unsupported_equilibrium
         error(['INPUT ERROR: equilibrium_phase requires radial = 5 or 6, vapor = 1, ' ...
             'kappa = 1, and bubtherm = medtherm = masstrans = 0.']);
     end
